@@ -28,17 +28,17 @@ type RobotsData struct {
 }
 
 type Group struct {
-	rules      []*rule
+	rules      []*Rule
 	Agent      string
 	CrawlDelay time.Duration
 
 	disallowAll bool
 }
 
-type rule struct {
-	path    string
-	allow   bool
-	pattern *regexp.Regexp
+type Rule struct {
+	Path    string
+	Allow   bool
+	Pattern *regexp.Regexp
 }
 
 type ParseError struct {
@@ -149,7 +149,8 @@ func (r *RobotsData) TestAgent(path, agent string) bool {
 	// From Google's spec:
 	// The user-agent is non-case-sensitive.
 	g := r.FindGroup(agent)
-	return g.Test(path)
+	allow, _ := g.Test(path)
+	return allow
 }
 
 // FindGroup searches block of declarations for specified user-agent.
@@ -186,17 +187,17 @@ func (r *RobotsData) FindGroup(agent string) (ret *Group) {
 	return
 }
 
-func (g *Group) Test(path string) bool {
+func (g *Group) Test(path string) (bool, *Rule) {
 	if g.disallowAll {
-		return false
+		return false, nil
 	}
 	if r := g.findRule(path); r != nil {
-		return r.allow
+		return r.Allow, r
 	}
 
 	// From Google's spec:
 	// By default, there are no restrictions for crawling for the designated crawlers.
-	return true
+	return true, nil
 }
 
 // From Google's spec:
@@ -209,26 +210,26 @@ func (g *Group) Test(path string) bool {
 // the most specific rule based on the length of the [path] entry will trump
 // the less specific (shorter) rule. The order of precedence for rules with
 // wildcards is undefined.
-func (g *Group) findRule(path string) (ret *rule) {
+func (g *Group) findRule(path string) (ret *Rule) {
 	var prefixLen int
 
 	for _, r := range g.rules {
-		if r.pattern != nil {
-			if r.pattern.MatchString(path) {
+		if r.Pattern != nil {
+			if r.Pattern.MatchString(path) {
 				// Consider this a match equal to the length of the pattern.
 				// From Google's spec:
 				// The order of precedence for rules with wildcards is undefined.
-				if l := len(r.pattern.String()); l > prefixLen {
+				if l := len(r.Pattern.String()); l > prefixLen {
 					prefixLen = l
 					ret = r
 				}
 			}
-		} else if r.path == "/" && prefixLen == 0 {
+		} else if r.Path == "/" && prefixLen == 0 {
 			// Weakest match possible
 			prefixLen = 1
 			ret = r
-		} else if strings.HasPrefix(path, r.path) {
-			if l := len(r.path); l > prefixLen {
+		} else if strings.HasPrefix(path, r.Path) {
+			if l := len(r.Path); l > prefixLen {
 				prefixLen = l
 				ret = r
 			}

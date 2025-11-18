@@ -117,7 +117,7 @@ Disallow: /path*l$`
 
 	r, err := FromString(robotsCaseWildcards)
 	require.NoError(t, err)
-	assert.Equal(t, "/path.*l$", r.groups["*"].rules[0].pattern.String())
+	assert.Equal(t, "/path.*l$", r.groups["*"].rules[0].Pattern.String())
 }
 
 func TestURLMatching(t *testing.T) {
