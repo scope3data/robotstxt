@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/temoto/robotstxt"
+	"github.com/scope3data/robotstxt"
 )
 
 var checkPaths = []string{
@@ -37,6 +37,7 @@ func main() {
 	log.Println("Running checks as", *bot)
 	group := robots.FindGroup(*bot)
 	for _, path := range checkPaths {
-		log.Println(path, ":", group.Test(path))
+		allow, rule := group.Test(path)
+		log.Printf("%s : %t (rule: %v)", path, allow, rule)
 	}
 }

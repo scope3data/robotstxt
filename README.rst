@@ -28,7 +28,7 @@ Usage
 
 As usual, no special installation is required, just
 
-    import "github.com/temoto/robotstxt"
+    import "github.com/scope3data/robotstxt"
 
 run `go get` and you're ready.
 
@@ -99,17 +99,17 @@ Honorable contributors (in undefined order):
     * Martin Angers (PuerkitoBio)
     * Micha Gorelick (mynameisfiber)
 
-Initial commit and other: Sergey Shepelev temotor@gmail.com
+Initial commit and other: Sergey Shepelev scope3datar@gmail.com
 
 
 Flair
 =====
 
-.. image:: https://travis-ci.org/temoto/robotstxt.svg?branch=master
-    :target: https://travis-ci.org/temoto/robotstxt
+.. image:: https://travis-ci.org/scope3data/robotstxt.svg?branch=master
+    :target: https://travis-ci.org/scope3data/robotstxt
 
-.. image:: https://codecov.io/gh/temoto/robotstxt/branch/master/graph/badge.svg
-    :target: https://codecov.io/gh/temoto/robotstxt
+.. image:: https://codecov.io/gh/scope3data/robotstxt/branch/master/graph/badge.svg
+    :target: https://codecov.io/gh/scope3data/robotstxt
 
-.. image:: https://goreportcard.com/badge/github.com/temoto/robotstxt
-    :target: https://goreportcard.com/report/github.com/temoto/robotstxt
+.. image:: https://goreportcard.com/badge/github.com/scope3data/robotstxt
+    :target: https://goreportcard.com/report/github.com/scope3data/robotstxt

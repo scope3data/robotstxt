@@ -1,4 +1,4 @@
-module github.com/temoto/robotstxt
+module github.com/scope3data/robotstxt
 
 go 1.12
 
