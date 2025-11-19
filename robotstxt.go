@@ -149,8 +149,7 @@ func (r *RobotsData) TestAgent(path, agent string) bool {
 	// From Google's spec:
 	// The user-agent is non-case-sensitive.
 	g := r.FindGroup(agent)
-	allow, _ := g.Test(path)
-	return allow
+	return g.Test(path)
 }
 
 // FindGroup searches block of declarations for specified user-agent.
@@ -187,7 +186,12 @@ func (r *RobotsData) FindGroup(agent string) (ret *Group) {
 	return
 }
 
-func (g *Group) Test(path string) (bool, *Rule) {
+func (g *Group) Test(path string) bool {
+	t, _ := g.TestWithResult(path)
+	return t
+}
+
+func (g *Group) TestWithResult(path string) (bool, *Rule) {
 	if g.disallowAll {
 		return false, nil
 	}
