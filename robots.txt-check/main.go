@@ -37,7 +37,6 @@ func main() {
 	log.Println("Running checks as", *bot)
 	group := robots.FindGroup(*bot)
 	for _, path := range checkPaths {
-		allow, rule := group.Test(path)
-		log.Printf("%s : %t (rule: %v)", path, allow, rule)
+		log.Println(path, ":", group.Test(path))
 	}
 }

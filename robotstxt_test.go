@@ -168,9 +168,7 @@ func TestHtmlInstead(t *testing.T) {
 	require.NoError(t, err)
 	group := r.FindGroup("SuperBot")
 	require.NotNil(t, group)
-	allow, rule := group.Test("/")
-	assert.True(t, allow)
-	assert.Nil(t, rule)
+	assert.True(t, group.Test("/"))
 }
 
 func TestFindGroupAgent(t *testing.T) {
@@ -237,10 +235,9 @@ func TestDifferentApiDisallowAll(t *testing.T) {
 	require.NoError(t, err)
 
 	a := r.TestAgent("/", "*")
-	b, rule := r.FindGroup("*").Test("/")
+	b := r.FindGroup("*").Test("/")
 	assert.Equal(t, false, a, "Expected false (disallow) from TestAgent(/, *)")
 	assert.Equal(t, false, b, "Expected false (disallow) from FindGroup(*).Test(/)")
-	assert.Nil(t, rule, "Expected nil rule for disallow all")
 }
 
 func BenchmarkParseFromString001(b *testing.B) {
